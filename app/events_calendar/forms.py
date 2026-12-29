@@ -10,15 +10,9 @@ class EventForm(ModelForm):
         model = Event
         widgets = {
             'date': DateInput(
-                format=('%d.%m.%Y'),
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Datum wählen',
-                    #'type': 'date',
-                    # chosing the 'type': 'date' option enables the actual date-picking widget
-                    # but defaults the input value to the current date and makes saving dates impossible
-                    # due to a format error
-                    }),
+                format='%Y-%m-%d',
+                attrs={'class': 'form-control', 'type': 'date'},
+            ),
             'start_time': TimeInput(
                 format=('%H:%M'),
                 attrs={
@@ -42,12 +36,7 @@ class EventForm(ModelForm):
         self.fields['admission_time'].input_formats = ('%H:%M',)
         self.fields['duration'].input_formats = ('%H:%M',)
         #self.fields['duration'].help_text = 'Eingabeformat der Veranstaltungsdauer: HH:MM'
-        self.fields['date'].input_formats = ('%d.%m.%Y',)
-        #logger = logging.getLogger(__name__) #debug
-        #logger.error(str(self.instance.date)) #debug
-        #logger.error(str(self.instance.date.strftime('%d.%m.%Y')))
-        #self.fields['date'].initial = self.instance.date.strftime('%d.%m.%Y')
-        #self.fields['date'].initial = self.instance.date
+        self.fields['date'].input_formats = ('%Y-%m-%d', '%d.%m.%Y')
 
 class PastEventForm(ModelForm):
     class Meta:
