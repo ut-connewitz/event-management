@@ -3,7 +3,6 @@ from datetime import datetime
 from django.db import models
 from django.db.utils import IntegrityError
 from django.urls import reverse
-from django.utils.timezone import now
 
 from .event_series import EventSeries
 from .location import Location
@@ -27,7 +26,6 @@ class Event(models.Model):
     )
     start_time = models.TimeField(
         "Veranstaltungsbeginn",
-        default=now,
     )
     admission_time = models.TimeField(
         "Einlassbeginn",
